@@ -1,0 +1,3423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hridoy Hasan — Digital Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   CONFIG STYLE
+========================================================= */
+
+:root{
+    --bg:#050711;
+    --bg2:#080b18;
+
+    --white:#f5f7ff;
+    --muted:#7d849c;
+    --dim:#4d5368;
+
+    --blue:#5b8cff;
+    --cyan:#63d8ff;
+    --violet:#8d6cff;
+
+    --glass:rgba(255,255,255,.045);
+    --glass2:rgba(255,255,255,.025);
+
+    --border:rgba(255,255,255,.085);
+
+    --font-main:"DM Sans",sans-serif;
+    --font-display:"Space Grotesk",sans-serif;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--white);
+
+    font-family:var(--font-main);
+
+    overflow-x:hidden;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+img{
+    display:block;
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+body::before{
+    content:"";
+
+    position:fixed;
+
+    width:700px;
+    height:700px;
+
+    left:-330px;
+    top:-180px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(65,117,255,.19),
+            transparent 68%
+        );
+
+    filter:blur(30px);
+
+    z-index:-5;
+
+    pointer-events:none;
+}
+
+body::after{
+    content:"";
+
+    position:fixed;
+
+    width:650px;
+    height:650px;
+
+    right:-300px;
+    bottom:-220px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(124,78,255,.18),
+            transparent 68%
+        );
+
+    filter:blur(35px);
+
+    z-index:-5;
+
+    pointer-events:none;
+}
+
+
+.bg-grid{
+    position:fixed;
+
+    inset:0;
+
+    z-index:-10;
+
+    pointer-events:none;
+
+    opacity:.26;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.025) 1px,
+            transparent 1px
+        );
+
+    background-size:60px 60px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 90%
+        );
+}
+
+
+.bg-orb{
+    position:fixed;
+
+    width:450px;
+    height:450px;
+
+    left:50%;
+    top:35%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(86,113,255,.055),
+            transparent 68%
+        );
+
+    filter:blur(10px);
+
+    z-index:-6;
+
+    pointer-events:none;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.container{
+    width:min(1180px,calc(100% - 40px));
+
+    margin:auto;
+}
+
+
+/* =========================================================
+   NAV
+========================================================= */
+
+nav{
+    height:84px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.055);
+}
+
+
+.brand{
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+
+.brand-img{
+    width:38px;
+    height:38px;
+
+    border-radius:13px;
+
+    object-fit:cover;
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+}
+
+
+.brand-info{
+    display:flex;
+
+    flex-direction:column;
+}
+
+
+.brand-name{
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+}
+
+
+.brand-role{
+    margin-top:2px;
+
+    color:#62697e;
+
+    font-size:7px;
+
+    letter-spacing:.8px;
+
+    text-transform:uppercase;
+}
+
+
+.nav-menu{
+    display:flex;
+
+    align-items:center;
+
+    gap:28px;
+}
+
+
+.nav-menu a{
+    color:#687086;
+
+    font-size:8px;
+
+    transition:.25s;
+}
+
+
+.nav-menu a:hover{
+    color:#fff;
+}
+
+
+.nav-status{
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:
+        7px
+        11px;
+
+    border:
+        1px solid
+        rgba(99,216,255,.1);
+
+    border-radius:999px;
+
+    background:
+        rgba(99,216,255,.025);
+
+    color:#737b91;
+
+    font-size:7px;
+}
+
+
+.status-dot{
+    width:5px;
+    height:5px;
+
+    border-radius:50%;
+
+    background:#63d8ff;
+
+    box-shadow:
+        0 0 12px #63d8ff;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    min-height:760px;
+
+    display:grid;
+
+    grid-template-columns:
+        1.08fr
+        .92fr;
+
+    align-items:center;
+
+    gap:40px;
+
+    padding:
+        85px
+        0
+        100px;
+}
+
+
+.hero-content{
+    position:relative;
+
+    z-index:5;
+}
+
+
+.eyebrow{
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    color:#8790a8;
+
+    font-size:8px;
+
+    letter-spacing:1.8px;
+
+    text-transform:uppercase;
+}
+
+
+.eyebrow-line{
+    width:25px;
+    height:1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--cyan)
+        );
+}
+
+
+.hero-title{
+    margin-top:23px;
+
+    max-width:700px;
+
+    font-family:var(--font-display);
+
+    font-size:
+        clamp(
+            55px,
+            7vw,
+            91px
+        );
+
+    line-height:.93;
+
+    letter-spacing:-5px;
+}
+
+
+.hero-title .line{
+    display:block;
+}
+
+
+.gradient-text{
+    background:
+        linear-gradient(
+            100deg,
+            #fff 10%,
+            #8daaff 48%,
+            #72dfff 80%
+        );
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+
+    color:transparent;
+}
+
+
+.hero-description{
+    max-width:520px;
+
+    margin-top:29px;
+
+    color:#70778d;
+
+    font-size:11px;
+
+    line-height:1.9;
+}
+
+
+.hero-actions{
+    display:flex;
+
+    gap:10px;
+
+    margin-top:31px;
+}
+
+
+.action{
+    min-height:47px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:
+        0
+        14px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:13px;
+
+    background:
+        rgba(255,255,255,.035);
+
+    backdrop-filter:blur(15px);
+
+    transition:.3s;
+}
+
+
+.action:hover{
+    transform:translateY(-3px);
+
+    border-color:
+        rgba(91,140,255,.3);
+
+    box-shadow:
+        0 18px 50px
+        rgba(54,90,255,.13);
+}
+
+
+.action.main{
+    background:
+        linear-gradient(
+            135deg,
+            #5a86ff,
+            #7864ff
+        );
+
+    border-color:transparent;
+}
+
+
+.action-logo{
+    width:27px;
+    height:27px;
+
+    border-radius:9px;
+
+    object-fit:cover;
+
+    background:
+        rgba(255,255,255,.12);
+}
+
+
+.action-text{
+    display:flex;
+
+    flex-direction:column;
+
+    text-align:left;
+}
+
+
+.action-title{
+    font-size:8px;
+
+    font-weight:700;
+}
+
+
+.action-sub{
+    margin-top:2px;
+
+    color:rgba(255,255,255,.55);
+
+    font-size:6px;
+}
+
+
+/* =========================================================
+   HERO VISUAL
+========================================================= */
+
+.hero-visual{
+    position:relative;
+
+    height:600px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+
+.visual-circle{
+    position:absolute;
+
+    width:470px;
+    height:470px;
+
+    border-radius:50%;
+
+    border:
+        1px solid
+        rgba(98,145,255,.12);
+
+    box-shadow:
+        0 0 100px
+        rgba(70,105,255,.06);
+
+    animation:
+        rotateCircle 25s linear infinite;
+}
+
+
+.visual-circle::before{
+    content:"";
+
+    position:absolute;
+
+    width:7px;
+    height:7px;
+
+    top:35px;
+    right:65px;
+
+    border-radius:50%;
+
+    background:#65d9ff;
+
+    box-shadow:
+        0 0 20px #65d9ff;
+}
+
+
+.visual-circle::after{
+    content:"";
+
+    position:absolute;
+
+    width:5px;
+    height:5px;
+
+    left:40px;
+    bottom:100px;
+
+    border-radius:50%;
+
+    background:#8971ff;
+
+    box-shadow:
+        0 0 20px #8971ff;
+}
+
+
+@keyframes rotateCircle{
+
+    from{
+        transform:rotate(0);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+.visual-glow{
+    position:absolute;
+
+    width:430px;
+    height:430px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(74,113,255,.15),
+            transparent 68%
+        );
+
+    filter:blur(25px);
+}
+
+
+.profile{
+    position:relative;
+
+    z-index:4;
+
+    width:min(430px,90%);
+
+    max-height:600px;
+
+    object-fit:contain;
+
+    object-position:center bottom;
+
+    filter:
+        drop-shadow(
+            0 45px 45px
+            rgba(0,0,0,.75)
+        )
+
+        drop-shadow(
+            0 0 45px
+            rgba(75,115,255,.12)
+        );
+
+    animation:
+        profileFloat 5.5s ease-in-out infinite;
+}
+
+
+@keyframes profileFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-13px);
+    }
+
+}
+
+
+.floating-label{
+    position:absolute;
+
+    z-index:8;
+
+    left:8px;
+    bottom:65px;
+
+    min-width:125px;
+
+    padding:13px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.09);
+
+    border-radius:14px;
+
+    background:
+        rgba(5,7,17,.68);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,.45);
+}
+
+
+.floating-label span{
+    display:block;
+
+    color:#5e667d;
+
+    font-size:6px;
+
+    letter-spacing:1.5px;
+
+    text-transform:uppercase;
+}
+
+
+.floating-label strong{
+    display:block;
+
+    margin-top:5px;
+
+    font-size:10px;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section{
+    padding:100px 0;
+}
+
+
+.section-top{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-end;
+
+    margin-bottom:30px;
+}
+
+
+.section-label{
+    color:#6798ff;
+
+    font-size:7px;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+}
+
+
+.section-title{
+    margin-top:8px;
+
+    font-family:var(--font-display);
+
+    font-size:35px;
+
+    letter-spacing:-2px;
+}
+
+
+.section-note{
+    max-width:360px;
+
+    color:#62697d;
+
+    font-size:8px;
+
+    line-height:1.8;
+
+    text-align:right;
+}
+
+
+/* =========================================================
+   SHOWCASE
+========================================================= */
+
+.showcase{
+    display:grid;
+
+    grid-template-columns:
+        1.45fr
+        .55fr;
+
+    gap:15px;
+}
+
+
+.server{
+    position:relative;
+
+    overflow:hidden;
+
+    min-height:560px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:24px;
+
+    background:
+        rgba(255,255,255,.028);
+
+    box-shadow:
+        0 40px 100px
+        rgba(0,0,0,.35);
+}
+
+
+.server-banner{
+    height:260px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #111a39,
+            #080b18
+        );
+}
+
+
+.server-banner img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    opacity:.72;
+}
+
+
+.server-banner::after{
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent 10%,
+            rgba(5,7,17,.97) 100%
+        );
+}
+
+
+.server-top-tag{
+    position:absolute;
+
+    z-index:3;
+
+    top:18px;
+    left:18px;
+
+    padding:
+        7px
+        10px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    border-radius:999px;
+
+    background:
+        rgba(5,7,17,.45);
+
+    backdrop-filter:blur(15px);
+
+    color:#9ca6c0;
+
+    font-size:6px;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+}
+
+
+.server-body{
+    position:relative;
+
+    padding:
+        0
+        27px
+        27px;
+}
+
+
+.server-icon-wrap{
+    position:relative;
+
+    z-index:5;
+
+    width:86px;
+    height:86px;
+
+    margin-top:-43px;
+
+    padding:4px;
+
+    border-radius:24px;
+
+    background:#070a14;
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+
+    box-shadow:
+        0 25px 45px
+        rgba(0,0,0,.6);
+}
+
+
+.server-icon{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:20px;
+}
+
+
+.server-head{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-top:17px;
+}
+
+
+.server-name{
+    font-family:var(--font-display);
+
+    font-size:23px;
+
+    letter-spacing:-1px;
+}
+
+
+.server-live{
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:
+        6px
+        9px;
+
+    border-radius:999px;
+
+    color:#65d9ff;
+
+    background:
+        rgba(99,216,255,.045);
+
+    border:
+        1px solid
+        rgba(99,216,255,.1);
+
+    font-size:6px;
+}
+
+
+.server-live i{
+    width:5px;
+    height:5px;
+
+    border-radius:50%;
+
+    background:#65d9ff;
+
+    box-shadow:
+        0 0 12px #65d9ff;
+}
+
+
+.server-description{
+    max-width:600px;
+
+    margin-top:10px;
+
+    color:#687087;
+
+    font-size:9px;
+
+    line-height:1.8;
+}
+
+
+.stats{
+    display:grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap:10px;
+
+    margin-top:22px;
+}
+
+
+.stat{
+    padding:16px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.06);
+
+    border-radius:14px;
+
+    background:
+        rgba(255,255,255,.02);
+}
+
+
+.stat-label{
+    color:#4f566a;
+
+    font-size:6px;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+}
+
+
+.stat-value{
+    margin-top:6px;
+
+    font-family:var(--font-display);
+
+    font-size:19px;
+}
+
+
+.join{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:100%;
+
+    min-height:45px;
+
+    margin-top:10px;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5787ff,
+            #7664ff
+        );
+
+    font-size:8px;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
+
+.join:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 15px 40px
+        rgba(78,108,255,.18);
+}
+
+
+.sync{
+    margin-top:9px;
+
+    text-align:center;
+
+    color:#41485b;
+
+    font-size:6px;
+}
+
+
+/* =========================================================
+   SIDE PANELS
+========================================================= */
+
+.side-panel{
+    display:grid;
+
+    gap:15px;
+}
+
+
+.mini{
+    min-height:175px;
+
+    padding:22px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:19px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    transition:.3s;
+}
+
+
+.mini:hover{
+    transform:translateY(-4px);
+
+    border-color:
+        rgba(91,140,255,.22);
+}
+
+
+.mini-number{
+    color:#638dff;
+
+    font-size:7px;
+}
+
+
+.mini h3{
+    margin-top:40px;
+
+    font-family:var(--font-display);
+
+    font-size:15px;
+}
+
+
+.mini p{
+    margin-top:8px;
+
+    color:#60687c;
+
+    font-size:8px;
+
+    line-height:1.75;
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about{
+    display:grid;
+
+    grid-template-columns:
+        .75fr
+        1.25fr;
+
+    gap:15px;
+}
+
+
+.about-card{
+    min-height:350px;
+
+    padding:32px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(74,111,255,.075),
+            rgba(255,255,255,.02)
+        );
+}
+
+
+.about-card h3{
+    max-width:450px;
+
+    font-family:var(--font-display);
+
+    font-size:28px;
+
+    line-height:1.15;
+
+    letter-spacing:-1.5px;
+}
+
+
+.about-card p{
+    margin-top:20px;
+
+    color:#666e83;
+
+    font-size:9px;
+
+    line-height:1.9;
+}
+
+
+.about-chip{
+    display:inline-block;
+
+    margin-top:28px;
+
+    padding:
+        8px
+        10px;
+
+    border:
+        1px solid
+        rgba(99,216,255,.1);
+
+    border-radius:8px;
+
+    color:#67cfee;
+
+    background:
+        rgba(99,216,255,.035);
+
+    font-size:6px;
+
+    letter-spacing:1.2px;
+}
+
+
+.expertise{
+    display:grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap:10px;
+}
+
+
+.expertise-card{
+    padding:22px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:18px;
+
+    background:
+        rgba(255,255,255,.022);
+}
+
+
+.expertise-icon{
+    width:32px;
+    height:32px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:10px;
+
+    color:#7ea2ff;
+
+    background:
+        rgba(91,140,255,.08);
+
+    font-size:7px;
+}
+
+
+.expertise-card h4{
+    margin-top:16px;
+
+    font-size:11px;
+}
+
+
+.expertise-card p{
+    margin-top:7px;
+
+    color:#60687c;
+
+    font-size:7px;
+
+    line-height:1.7;
+}
+
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.services{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:10px;
+}
+
+
+.service{
+    min-height:180px;
+
+    padding:22px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:18px;
+
+    background:
+        rgba(255,255,255,.022);
+
+    transition:.3s;
+}
+
+
+.service:hover{
+    transform:translateY(-5px);
+
+    border-color:
+        rgba(99,216,255,.16);
+
+    background:
+        rgba(91,140,255,.035);
+}
+
+
+.service-index{
+    color:#4d566d;
+
+    font-size:7px;
+}
+
+
+.service h3{
+    margin-top:47px;
+
+    font-family:var(--font-display);
+
+    font-size:12px;
+}
+
+
+.service p{
+    margin-top:8px;
+
+    color:#5f677b;
+
+    font-size:7px;
+
+    line-height:1.75;
+}
+
+
+/* =========================================================
+   COMMUNITIES
+========================================================= */
+
+.community-grid{
+    display:grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap:12px;
+}
+
+
+.community{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    min-height:96px;
+
+    padding:18px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:18px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    transition:.3s;
+}
+
+
+.community:hover{
+    transform:translateY(-4px);
+
+    border-color:
+        rgba(91,140,255,.2);
+}
+
+
+.community-left{
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+}
+
+
+.community-logo{
+    width:52px;
+    height:52px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    background:#0b0e1a;
+}
+
+
+.community-name{
+    font-size:11px;
+
+    font-weight:700;
+}
+
+
+.community-type{
+    margin-top:5px;
+
+    color:#5e667a;
+
+    font-size:7px;
+}
+
+
+.community-arrow{
+    width:35px;
+    height:35px;
+
+    display:grid;
+
+    place-items:center;
+
+    border:
+        1px solid
+        rgba(91,140,255,.12);
+
+    border-radius:11px;
+
+    color:#7ea2ff;
+
+    background:
+        rgba(91,140,255,.045);
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.cta{
+    position:relative;
+
+    overflow:hidden;
+
+    padding:
+        65px 25px;
+
+    text-align:center;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(72,109,255,.1),
+            rgba(128,92,255,.07),
+            rgba(255,255,255,.018)
+        );
+}
+
+
+.cta::before{
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+    height:250px;
+
+    left:50%;
+    bottom:-220px;
+
+    transform:translateX(-50%);
+
+    background:
+        rgba(72,120,255,.2);
+
+    filter:blur(80px);
+}
+
+
+.cta h2{
+    position:relative;
+
+    z-index:2;
+
+    font-family:var(--font-display);
+
+    font-size:38px;
+
+    letter-spacing:-2px;
+}
+
+
+.cta p{
+    position:relative;
+
+    z-index:2;
+
+    max-width:500px;
+
+    margin:14px auto 0;
+
+    color:#687087;
+
+    font-size:8px;
+
+    line-height:1.8;
+}
+
+
+.cta-buttons{
+    position:relative;
+
+    z-index:2;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    margin-top:27px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:
+        30px 0
+        35px;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.05);
+
+    color:#42495b;
+
+    font-size:7px;
+}
+
+
+footer strong{
+    color:#737b90;
+}
+
+
+/* =========================================================
+   REVEAL
+========================================================= */
+
+.reveal{
+    opacity:0;
+
+    transform:translateY(18px);
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+}
+
+
+.reveal.show{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:950px){
+
+    .hero{
+        grid-template-columns:1fr;
+
+        text-align:center;
+    }
+
+
+    .hero-content{
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:center;
+    }
+
+
+    .hero-visual{
+        height:500px;
+    }
+
+
+    .showcase{
+        grid-template-columns:1fr;
+    }
+
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+
+    .services{
+        grid-template-columns:
+            1fr
+            1fr;
+    }
+
+}
+
+
+@media(max-width:650px){
+
+    .container{
+        width:
+            calc(100% - 28px);
+    }
+
+
+    nav{
+        height:72px;
+    }
+
+
+    .nav-menu{
+        display:none;
+    }
+
+
+    .hero{
+        min-height:auto;
+
+        padding:
+            70px
+            0
+            80px;
+    }
+
+
+    .hero-title{
+        font-size:49px;
+
+        letter-spacing:-3.5px;
+    }
+
+
+    .hero-actions{
+        width:100%;
+
+        flex-direction:column;
+    }
+
+
+    .action{
+        width:100%;
+
+        justify-content:center;
+    }
+
+
+    .hero-visual{
+        height:440px;
+    }
+
+
+    .visual-circle{
+        width:330px;
+        height:330px;
+    }
+
+
+    .visual-glow{
+        width:320px;
+        height:320px;
+    }
+
+
+    .profile{
+        width:330px;
+    }
+
+
+    .floating-label{
+        left:0;
+
+        bottom:20px;
+    }
+
+
+    .section{
+        padding:70px 0;
+    }
+
+
+    .section-top{
+        display:block;
+    }
+
+
+    .section-note{
+        margin-top:12px;
+
+        text-align:left;
+    }
+
+
+    .server-banner{
+        height:200px;
+    }
+
+
+    .server-head{
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+
+    .community-grid{
+        grid-template-columns:1fr;
+    }
+
+
+    .cta h2{
+        font-size:29px;
+    }
+
+
+    footer{
+        flex-direction:column;
+
+        align-items:center;
+
+        gap:8px;
+    }
+
+}
+
+
+@media(max-width:400px){
+
+    .hero-title{
+        font-size:42px;
+    }
+
+
+    .services{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb"></div>
+
+
+<!-- =========================================================
+     NAV
+========================================================= -->
+
+<header class="container">
+
+<nav>
+
+    <a href="#" class="brand">
+
+        <img
+            id="navProfile"
+            class="brand-img"
+            alt="Profile"
+        >
+
+        <div class="brand-info">
+
+            <span class="brand-name">
+                HRIDOY HASAN
+            </span>
+
+            <span class="brand-role">
+                Digital Creator
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <div class="nav-menu">
+
+        <a href="#about">
+            About
+        </a>
+
+        <a href="#showcase">
+            Communities
+        </a>
+
+        <a href="#services">
+            Services
+        </a>
+
+        <div class="nav-status">
+
+            <span class="status-dot"></span>
+
+            Available
+
+        </div>
+
+    </div>
+
+</nav>
+
+</header>
+
+
+<main>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="container hero">
+
+
+    <div class="hero-content reveal">
+
+        <div class="eyebrow">
+
+            <span class="eyebrow-line"></span>
+
+            DISCORD FOUNDER · DIGITAL CREATOR
+
+        </div>
+
+
+        <h1 class="hero-title">
+
+            <span class="line">
+                Building
+            </span>
+
+            <span class="line gradient-text">
+                communities.
+            </span>
+
+            <span class="line">
+                Creating identity.
+            </span>
+
+        </h1>
+
+
+        <p class="hero-description">
+
+            I create Discord communities, digital projects and
+            online experiences designed to feel clean, unique
+            and memorable.
+
+        </p>
+
+
+        <div class="hero-actions">
+
+
+            <a
+                id="shopButton"
+                href="#"
+                target="_blank"
+                class="action main"
+            >
+
+                <img
+                    id="shopButtonLogo"
+                    class="action-logo"
+                    alt=""
+                >
+
+                <span class="action-text">
+
+                    <span class="action-title">
+                        SHOP SERVER
+                    </span>
+
+                    <span
+                        id="shopButtonName"
+                        class="action-sub"
+                    >
+                        Digital Services
+                    </span>
+
+                </span>
+
+            </a>
+
+
+            <a
+                id="nobogotoButton"
+                href="#"
+                target="_blank"
+                class="action"
+            >
+
+                <img
+                    id="nobogotoButtonLogo"
+                    class="action-logo"
+                    alt=""
+                >
+
+                <span class="action-text">
+
+                    <span class="action-title">
+                        NOBOGOTO
+                    </span>
+
+                    <span
+                        id="nobogotoButtonName"
+                        class="action-sub"
+                    >
+                        Community
+                    </span>
+
+                </span>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- PHOTO -->
+
+    <div class="hero-visual reveal">
+
+        <div class="visual-glow"></div>
+
+        <div class="visual-circle"></div>
+
+
+        <img
+            id="profilePhoto"
+            class="profile"
+            alt="Hridoy Hasan"
+        >
+
+
+        <div class="floating-label">
+
+            <span>
+                Currently building
+            </span>
+
+            <strong>
+                Digital Communities
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SERVER SHOWCASE
+========================================================= -->
+
+<section
+    id="showcase"
+    class="container section"
+>
+
+    <div class="section-top reveal">
+
+        <div>
+
+            <div class="section-label">
+                Featured Community
+            </div>
+
+            <h2 class="section-title">
+                Live Server
+            </h2>
+
+        </div>
+
+
+        <p class="section-note">
+
+            Server information automatically loads from
+            the Discord invite and refreshes every 10 seconds.
+
+        </p>
+
+    </div>
+
+
+    <div class="showcase">
+
+
+        <div class="server reveal">
+
+
+            <div class="server-banner">
+
+                <div class="server-top-tag">
+                    Discord Community
+                </div>
+
+                <img
+                    id="showcaseBanner"
+                    alt="Server Banner"
+                >
+
+            </div>
+
+
+            <div class="server-body">
+
+
+                <div class="server-icon-wrap">
+
+                    <img
+                        id="showcaseIcon"
+                        class="server-icon"
+                        alt="Server Logo"
+                    >
+
+                </div>
+
+
+                <div class="server-head">
+
+                    <h3
+                        id="showcaseName"
+                        class="server-name"
+                    >
+                        Loading...
+                    </h3>
+
+
+                    <div class="server-live">
+
+                        <i></i>
+
+                        LIVE
+
+                    </div>
+
+                </div>
+
+
+                <p
+                    id="showcaseDescription"
+                    class="server-description"
+                >
+                    Loading community information...
+
+                </p>
+
+
+                <div class="stats">
+
+
+                    <div class="stat">
+
+                        <div class="stat-label">
+                            Online Members
+                        </div>
+
+                        <div
+                            id="showcaseOnline"
+                            class="stat-value"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <div class="stat-label">
+                            Total Members
+                        </div>
+
+                        <div
+                            id="showcaseMembers"
+                            class="stat-value"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <a
+                    id="showcaseJoin"
+                    class="join"
+                    href="#"
+                    target="_blank"
+                >
+                    JOIN COMMUNITY
+                </a>
+
+
+                <div
+                    id="showcaseSync"
+                    class="sync"
+                >
+                    Connecting...
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <div class="side-panel">
+
+
+            <div class="mini reveal">
+
+                <div class="mini-number">
+                    01 / COMMUNITY
+                </div>
+
+                <h3>
+                    Built for people.
+                </h3>
+
+                <p>
+                    Clean spaces where people can connect,
+                    talk and enjoy their time online.
+                </p>
+
+            </div>
+
+
+            <div class="mini reveal">
+
+                <div class="mini-number">
+                    02 / IDENTITY
+                </div>
+
+                <h3>
+                    Designed to stand out.
+                </h3>
+
+                <p>
+                    Every community gets its own visual identity,
+                    structure and personality.
+                </p>
+
+            </div>
+
+
+            <div class="mini reveal">
+
+                <div class="mini-number">
+                    03 / SYSTEM
+                </div>
+
+                <h3>
+                    More than a server.
+                </h3>
+
+                <p>
+                    Bots, systems, moderation and experiences
+                    working together.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section
+    id="about"
+    class="container section"
+>
+
+    <div class="section-top reveal">
+
+        <div>
+
+            <div class="section-label">
+                About
+            </div>
+
+            <h2 class="section-title">
+                A little about me.
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="about">
+
+
+        <div class="about-card reveal">
+
+            <h3>
+                Digital spaces should
+                have a personality.
+            </h3>
+
+
+            <p>
+
+                My work revolves around Discord communities,
+                digital services and creative online projects.
+                I care about the small details that make a
+                community feel different from everything else.
+
+            </p>
+
+
+            <span class="about-chip">
+                DISCORD · COMMUNITY · DIGITAL
+            </span>
+
+        </div>
+
+
+        <div class="expertise">
+
+
+            <div class="expertise-card reveal">
+
+                <div class="expertise-icon">
+                    01
+                </div>
+
+                <h4>
+                    Community Building
+                </h4>
+
+                <p>
+                    Planning and creating organized online
+                    communities.
+                </p>
+
+            </div>
+
+
+            <div class="expertise-card reveal">
+
+                <div class="expertise-icon">
+                    02
+                </div>
+
+                <h4>
+                    Discord Management
+                </h4>
+
+                <p>
+                    Server structure, moderation and
+                    community systems.
+                </p>
+
+            </div>
+
+
+            <div class="expertise-card reveal">
+
+                <div class="expertise-icon">
+                    03
+                </div>
+
+                <h4>
+                    Digital Projects
+                </h4>
+
+                <p>
+                    Creative digital products and online
+                    experiences.
+                </p>
+
+            </div>
+
+
+            <div class="expertise-card reveal">
+
+                <div class="expertise-icon">
+                    04
+                </div>
+
+                <h4>
+                    Visual Identity
+                </h4>
+
+                <p>
+                    Making communities recognizable through
+                    visual design.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SERVICES
+========================================================= -->
+
+<section
+    id="services"
+    class="container section"
+>
+
+    <div class="section-top reveal">
+
+        <div>
+
+            <div class="section-label">
+                Services
+            </div>
+
+            <h2 class="section-title">
+                What I work on.
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="services">
+
+
+        <div class="service reveal">
+
+            <div class="service-index">
+                01
+            </div>
+
+            <h3>
+                Discord Servers
+            </h3>
+
+            <p>
+                Server setup, branding, structure and
+                community management.
+            </p>
+
+        </div>
+
+
+        <div class="service reveal">
+
+            <div class="service-index">
+                02
+            </div>
+
+            <h3>
+                Digital Services
+            </h3>
+
+            <p>
+                Premium digital products and subscription
+                based services.
+            </p>
+
+        </div>
+
+
+        <div class="service reveal">
+
+            <div class="service-index">
+                03
+            </div>
+
+            <h3>
+                Discord Systems
+            </h3>
+
+            <p>
+                Bots, automation, moderation and custom
+                server systems.
+            </p>
+
+        </div>
+
+
+        <div class="service reveal">
+
+            <div class="service-index">
+                04
+            </div>
+
+            <h3>
+                Creative Direction
+            </h3>
+
+            <p>
+                Visual concepts, branding and digital
+                identity.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     COMMUNITIES
+========================================================= -->
+
+<section
+    class="container section"
+>
+
+    <div class="section-top reveal">
+
+        <div>
+
+            <div class="section-label">
+                Communities
+            </div>
+
+            <h2 class="section-title">
+                Find me online.
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="community-grid">
+
+
+        <a
+            id="shopCommunity"
+            href="#"
+            target="_blank"
+            class="community reveal"
+        >
+
+            <div class="community-left">
+
+                <img
+                    id="shopCommunityLogo"
+                    class="community-logo"
+                    alt=""
+                >
+
+                <div>
+
+                    <div
+                        id="shopCommunityName"
+                        class="community-name"
+                    >
+                        Shop Server
+                    </div>
+
+                    <div class="community-type">
+                        Digital Services
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="community-arrow">
+                ↗
+            </div>
+
+        </a>
+
+
+        <a
+            id="nobogotoCommunity"
+            href="#"
+            target="_blank"
+            class="community reveal"
+        >
+
+            <div class="community-left">
+
+                <img
+                    id="nobogotoCommunityLogo"
+                    class="community-logo"
+                    alt=""
+                >
+
+                <div>
+
+                    <div
+                        id="nobogotoCommunityName"
+                        class="community-name"
+                    >
+                        NOBOGOTO
+                    </div>
+
+                    <div class="community-type">
+                        Discord Community
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="community-arrow">
+                ↗
+            </div>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CTA
+========================================================= -->
+
+<section class="container section">
+
+    <div class="cta reveal">
+
+        <h2>
+            Let's create something
+            <span class="gradient-text">
+                memorable.
+            </span>
+        </h2>
+
+
+        <p>
+
+            Explore my communities, check out the shop or
+            connect through Discord.
+
+        </p>
+
+
+        <div class="cta-buttons">
+
+
+            <a
+                id="ctaShop"
+                href="#"
+                target="_blank"
+                class="action main"
+            >
+                SHOP SERVER
+            </a>
+
+
+            <a
+                id="ctaNobogoto"
+                href="#"
+                target="_blank"
+                class="action"
+            >
+                NOBOGOTO
+            </a>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="container">
+
+    <div>
+        © 2026 <strong>Hridoy Hasan</strong>
+    </div>
+
+    <div>
+        Discord Founder · Digital Creator
+    </div>
+
+</footer>
+
+
+<script>
+
+/* =========================================================
+   CONFIG
+========================================================= */
+
+
+/*
+   YOUR PROFILE IMAGE
+
+   Direct PNG / JPG / WEBP / GIF URL.
+
+   Discord CDN links work.
+*/
+
+const PROFILE_IMAGE =
+"https://YOUR-IMAGE-LINK/profile.png";
+
+
+/*
+   YOUR SHOP SERVER
+*/
+
+const SHOP_INVITE =
+"https://discord.gg/YOUR-SHOP";
+
+
+/*
+   YOUR NOBOGOTO SERVER
+*/
+
+const NOBOGOTO_INVITE =
+"https://discord.gg/YOUR-NOBOGOTO";
+
+
+/*
+   WHICH SERVER WILL APPEAR
+   IN THE LARGE SHOWCASE?
+
+   SHOP_INVITE
+   OR
+   NOBOGOTO_INVITE
+*/
+
+const SHOWCASE_INVITE =
+SHOP_INVITE;
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+document
+    .getElementById("navProfile")
+    .src =
+    PROFILE_IMAGE;
+
+
+document
+    .getElementById("profilePhoto")
+    .src =
+    PROFILE_IMAGE;
+
+
+/* =========================================================
+   GET INVITE CODE
+========================================================= */
+
+function getInviteCode(invite){
+
+    try{
+
+        const url =
+            new URL(invite);
+
+        const parts =
+            url.pathname
+                .split("/")
+                .filter(Boolean);
+
+        return parts[
+            parts.length - 1
+        ];
+
+    }catch{
+
+        return "";
+
+    }
+
+}
+
+
+/* =========================================================
+   DISCORD INVITE API
+========================================================= */
+
+async function getDiscordServer(invite){
+
+    const code =
+        getInviteCode(invite);
+
+    if(!code){
+
+        return null;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+                "https://discord.com/api/v10/invites/"
+                +
+                encodeURIComponent(code)
+                +
+                "?with_counts=true"
+            );
+
+
+        if(!response.ok){
+
+            throw new Error(
+                "Discord API error"
+            );
+
+        }
+
+
+        return await response.json();
+
+    }catch(error){
+
+        console.error(error);
+
+        return null;
+
+    }
+
+}
+
+
+/* =========================================================
+   SERVER ICON
+========================================================= */
+
+function serverIcon(guild){
+
+    if(
+        !guild ||
+        !guild.id ||
+        !guild.icon
+    ){
+
+        return "";
+
+    }
+
+
+    const type =
+        guild.icon.startsWith("a_")
+        ? "gif"
+        : "png";
+
+
+    return (
+        "https://cdn.discordapp.com/icons/"
+        +
+        guild.id
+        +
+        "/"
+        +
+        guild.icon
+        +
+        "."
+        +
+        type
+        +
+        "?size=256"
+    );
+
+}
+
+
+/* =========================================================
+   SERVER BANNER
+========================================================= */
+
+function serverBanner(guild){
+
+    if(
+        !guild ||
+        !guild.id ||
+        !guild.banner
+    ){
+
+        return "";
+
+    }
+
+
+    return (
+        "https://cdn.discordapp.com/banners/"
+        +
+        guild.id
+        +
+        "/"
+        +
+        guild.banner
+        +
+        ".png?size=1024"
+    );
+
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+function number(value){
+
+    if(
+        value === null ||
+        value === undefined
+    ){
+
+        return "—";
+
+    }
+
+
+    return Number(value)
+        .toLocaleString();
+
+}
+
+
+/* =========================================================
+   SHOP
+========================================================= */
+
+async function loadShop(){
+
+    const data =
+        await getDiscordServer(
+            SHOP_INVITE
+        );
+
+
+    document
+        .getElementById(
+            "shopButton"
+        )
+        .href =
+        SHOP_INVITE;
+
+
+    document
+        .getElementById(
+            "shopCommunity"
+        )
+        .href =
+        SHOP_INVITE;
+
+
+    document
+        .getElementById(
+            "ctaShop"
+        )
+        .href =
+        SHOP_INVITE;
+
+
+    if(!data){
+
+        return;
+
+    }
+
+
+    const guild =
+        data.guild;
+
+
+    const icon =
+        serverIcon(
+            guild
+        );
+
+
+    if(icon){
+
+        document
+            .getElementById(
+                "shopButtonLogo"
+            )
+            .src =
+            icon;
+
+
+        document
+            .getElementById(
+                "shopCommunityLogo"
+            )
+            .src =
+            icon;
+
+    }
+
+
+    if(guild?.name){
+
+        document
+            .getElementById(
+                "shopButtonName"
+            )
+            .textContent =
+            guild.name;
+
+
+        document
+            .getElementById(
+                "shopCommunityName"
+            )
+            .textContent =
+            guild.name;
+
+    }
+
+}
+
+
+/* =========================================================
+   NOBOGOTO
+========================================================= */
+
+async function loadNobogoto(){
+
+    const data =
+        await getDiscordServer(
+            NOBOGOTO_INVITE
+        );
+
+
+    document
+        .getElementById(
+            "nobogotoButton"
+        )
+        .href =
+        NOBOGOTO_INVITE;
+
+
+    document
+        .getElementById(
+            "nobogotoCommunity"
+        )
+        .href =
+        NOBOGOTO_INVITE;
+
+
+    document
+        .getElementById(
+            "ctaNobogoto"
+        )
+        .href =
+        NOBOGOTO_INVITE;
+
+
+    if(!data){
+
+        return;
+
+    }
+
+
+    const guild =
+        data.guild;
+
+
+    const icon =
+        serverIcon(
+            guild
+        );
+
+
+    if(icon){
+
+        document
+            .getElementById(
+                "nobogotoButtonLogo"
+            )
+            .src =
+            icon;
+
+
+        document
+            .getElementById(
+                "nobogotoCommunityLogo"
+            )
+            .src =
+            icon;
+
+    }
+
+
+    if(guild?.name){
+
+        document
+            .getElementById(
+                "nobogotoButtonName"
+            )
+            .textContent =
+            guild.name;
+
+
+        document
+            .getElementById(
+                "nobogotoCommunityName"
+            )
+            .textContent =
+            guild.name;
+
+    }
+
+}
+
+
+/* =========================================================
+   SHOWCASE
+========================================================= */
+
+async function loadShowcase(){
+
+    const sync =
+        document.getElementById(
+            "showcaseSync"
+        );
+
+
+    sync.textContent =
+        "Syncing...";
+
+
+    const data =
+        await getDiscordServer(
+            SHOWCASE_INVITE
+        );
+
+
+    if(!data){
+
+        sync.textContent =
+            "Server information unavailable.";
+
+        return;
+
+    }
+
+
+    const guild =
+        data.guild;
+
+
+    /* NAME */
+
+    document
+        .getElementById(
+            "showcaseName"
+        )
+        .textContent =
+        guild?.name ||
+        "Discord Community";
+
+
+    /* DESCRIPTION */
+
+    document
+        .getElementById(
+            "showcaseDescription"
+        )
+        .textContent =
+        guild?.description ||
+        "Join our Discord community and connect with everyone.";
+
+
+    /* ICON */
+
+    const icon =
+        serverIcon(
+            guild
+        );
+
+
+    if(icon){
+
+        document
+            .getElementById(
+                "showcaseIcon"
+            )
+            .src =
+            icon;
+
+    }
+
+
+    /* BANNER */
+
+    const banner =
+        serverBanner(
+            guild
+        );
+
+
+    if(banner){
+
+        document
+            .getElementById(
+                "showcaseBanner"
+            )
+            .src =
+            banner;
+
+    }
+
+
+    /* MEMBERS */
+
+    document
+        .getElementById(
+            "showcaseMembers"
+        )
+        .textContent =
+        number(
+            data.approximate_member_count
+        );
+
+
+    /* ONLINE */
+
+    document
+        .getElementById(
+            "showcaseOnline"
+        )
+        .textContent =
+        number(
+            data.approximate_presence_count
+        );
+
+
+    /* JOIN */
+
+    document
+        .getElementById(
+            "showcaseJoin"
+        )
+        .href =
+        SHOWCASE_INVITE;
+
+
+    /* SYNC */
+
+    sync.textContent =
+        "Last synced " +
+        new Date()
+            .toLocaleTimeString();
+
+}
+
+
+/* =========================================================
+   INITIAL
+========================================================= */
+
+loadShop();
+
+loadNobogoto();
+
+loadShowcase();
+
+
+/* =========================================================
+   AUTO SYNC
+========================================================= */
+
+setInterval(
+    loadShowcase,
+    10000
+);
+
+
+setInterval(
+    loadShop,
+    30000
+);
+
+
+setInterval(
+    loadNobogoto,
+    30000
+);
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+const observer =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(
+                entry => {
+
+                    if(
+                        entry.isIntersecting
+                    ){
+
+                        entry.target
+                            .classList
+                            .add("show");
+
+                    }
+
+                }
+            );
+
+        },
+        {
+            threshold:.12
+        }
+    );
+
+
+document
+    .querySelectorAll(".reveal")
+    .forEach(
+        item =>
+            observer.observe(item)
+    );
+
+
+/* =========================================================
+   MOUSE MOVEMENT
+========================================================= */
+
+const photo =
+    document.getElementById(
+        "profilePhoto"
+    );
+
+
+document.addEventListener(
+    "mousemove",
+    event => {
+
+        if(
+            window.innerWidth < 900
+        ){
+
+            return;
+
+        }
+
+
+        const x =
+            event.clientX /
+            window.innerWidth -
+            .5;
+
+
+        const y =
+            event.clientY /
+            window.innerHeight -
+            .5;
+
+
+        photo.style.transform =
+            `
+            translate(
+                ${x * 7}px,
+                ${y * 7 - 5}px
+            )
+            `;
+
+    }
+);
+
+</script>
+
+</body>
+</html>
